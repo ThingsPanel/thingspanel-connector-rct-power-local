@@ -5,7 +5,7 @@ permissions:
   contents: read
   packages: write
 concurrency:
-  group: rct-power-local-candidate-62912d6
+  group: rct-power-local-candidate-10846da
   cancel-in-progress: false
 jobs:
   candidate:
@@ -14,9 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          # Exact source proven by P042 v1.4.10 CI 52188820204. Workflows only
-          # differ on the latest main; build the accepted source itself.
-          ref: 62912d65111718e1b95be6e2d392c0142fb4b423
+          # Exact license-only source; actual platform retest run 52190324403.
+          # Candidate only until both platform and registry checks pass.
+          ref: 10846da37cb75047e7c6168bc0d8457e51561255
           persist-credentials: false
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
         with:
@@ -36,7 +36,7 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ghcr.io/thingspanel/thingspanel-connector-rct-power-local:candidate-62912d6
+          tags: ghcr.io/thingspanel/thingspanel-connector-rct-power-local:candidate-10846da
           provenance: false
           sbom: false
       - name: Verify actual registry manifest and capture digest
