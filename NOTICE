@@ -13,4 +13,6 @@ ThingsPanel SDK v1.1.0 pinned source fa39f24ea7bdcbe781029ec515713e7804250134
 is covered by the retrospective owner grant PR #1 head b9d144ebf337200717dd606f10512f69ebc5607b.
 Exact grant files under licenses/thingspanel-sdk; Go stdlib and other dependency
 copyright and patent notices retained. This repo does not relicense the SDK.
-New P042-specific license designation pending.
+
+
+ThingsPanel-owned first-party implementation of the TP-819-v2 P042 free base, limited to the currently implemented RCT Power read-only grid/PV/battery meter without curtailment or control, is licensed under Apache-2.0 by the project rights holder. This grant excludes third-party material, separately licensed SDK/dependencies, vendor documents, paid/frozen features, and unimplemented or unsupported functionality. All applicable third-party licenses and notices remain in licenses/. This is a source license only, not device access permission, hardware certification, market publication, or a grant of vendor rights.
