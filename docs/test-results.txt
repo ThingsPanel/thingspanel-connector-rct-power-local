@@ -1,0 +1,31 @@
+=== RUN   TestLocalMQTTBroker
+--- PASS: TestLocalMQTTBroker (0.63s)
+=== RUN   TestDocumentedReadGoldenVectors
+--- PASS: TestDocumentedReadGoldenVectors (0.00s)
+=== RUN   TestStrictResponseDecoder
+=== RUN   TestStrictResponseDecoder/CRC
+=== RUN   TestStrictResponseDecoder/length
+=== RUN   TestStrictResponseDecoder/wrong-id
+=== RUN   TestStrictResponseDecoder/nonfinite
+=== RUN   TestStrictResponseDecoder/truncated
+=== RUN   TestStrictResponseDecoder/invalid-escape
+=== RUN   TestStrictResponseDecoder/unexpected-command
+--- PASS: TestStrictResponseDecoder (0.00s)
+    --- PASS: TestStrictResponseDecoder/CRC (0.00s)
+    --- PASS: TestStrictResponseDecoder/length (0.00s)
+    --- PASS: TestStrictResponseDecoder/wrong-id (0.00s)
+    --- PASS: TestStrictResponseDecoder/nonfinite (0.00s)
+    --- PASS: TestStrictResponseDecoder/truncated (0.00s)
+    --- PASS: TestStrictResponseDecoder/invalid-escape (0.00s)
+    --- PASS: TestStrictResponseDecoder/unexpected-command (0.00s)
+=== RUN   TestFixtureAllProfilesAndFailure
+--- PASS: TestFixtureAllProfilesAndFailure (3.07s)
+=== RUN   TestBootloaderQuarantine
+--- PASS: TestBootloaderQuarantine (0.00s)
+=== RUN   TestConfigNetworkAndDataGuards
+--- PASS: TestConfigNetworkAndDataGuards (0.00s)
+=== RUN   TestSDKDiscoveryBoundCredentialLifecycle
+2026/12/28 04:53:45 WARN upstream poll or mapping unavailable
+--- PASS: TestSDKDiscoveryBoundCredentialLifecycle (2.48s)
+PASS
+ok  	github.com/ThingsPanel/thingspanel-connector-rct-power-local	7.218s

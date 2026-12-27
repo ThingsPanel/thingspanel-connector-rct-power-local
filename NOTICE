@@ -1,0 +1,16 @@
+ThingsPanel RCT Power local read-only connector (TP-819-v2 P042)
+Copyright 2026 ThingsPanel contributors.
+
+First-party P001 lifecycle, SDK forms/reconciliation and MQTT worker portions
+adapted from Apache-2.0 revision cb80cab0f874824e4af2f2d309614c023914072f.
+LICENSE preserves that grant. NOTICE and licenses retain upstream dependencies.
+P042's independently implemented read-only TCP framing and fixed OID mapping
+uses publicly available manufacturer protocol specifications and factual OID
+descriptions reviewed from pinned evcc references. No LGPL evcc-io/rct source
+copied, linked or distributed. No copied manufacturer document or code.
+MIT evcc notice retained for factual mapping reference.
+ThingsPanel SDK v1.1.0 pinned source fa39f24ea7bdcbe781029ec515713e7804250134
+is covered by the retrospective owner grant PR #1 head b9d144ebf337200717dd606f10512f69ebc5607b.
+Exact grant files under licenses/thingspanel-sdk; Go stdlib and other dependency
+copyright and patent notices retained. This repo does not relicense the SDK.
+New P042-specific license designation pending.

@@ -1,0 +1,22 @@
+# P042 source and dedup (2026-12-28 CST)
+
+- Parent's TP-819-v2 assignment P042 rct-power-local comprises meter/rct-power and curtailer/rct-power. Since Mac offline, task list JSON itself unavailable in current cloud environment; scope is parent-confirmed and pinned exact source. Read-only meter profile, absolutely no curtailment/write features.
+- Unauthenticated public org API returned 146 publicly visible repos across 2 pages (not earlier authenticated total), name/description RCT Power matches 0; open PR rct-power search 0; public increment plugin catalog 20 and templates 16 no RCT Power. Cloud staged workspace no same-name existing repo. Inaccessible user private/other local state not scanned; repeat authenticated dedup before creating remote.
+- P001 GET cannot process RCT proprietary binary TCP, not generic Modbus; direct independent read-only protocol, reuse P001 SDK lifecycle only.
+- User-pinned evcc commit 458a0261dd771587cf944ce4dc2971eade9f9942:
+  [meter template](https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/meter/rct-power.yaml),
+  [curtailer template](https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/templates/definition/curtailer/rct-power.yaml),
+  [read-only mapping facts](https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/meter/rct.go).
+  Root MIT with [exclusions](https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md); reviewed RCT template and implementation no specific sponsor license header. Does not grant commercial/paid control. Pinned dependency evcc-io/rct v0.3.0 is **LGPL-2.1** ([license](https://github.com/evcc-io/rct/blob/v0.3.0/LICENSE)); no code copied or dependency linked. Only interoperability facts from [register index](https://github.com/evcc-io/rct/blob/v0.3.0/datagram.go), corroborated by manufacturer protocol document and public docs. Independently authored codec, no source derivative claim for vendor/library.
+- Manufacturer [RCT Power networking technical doc](https://www.rct-power.com/en/power-storage/downloads?file=files%2FDownload-Bereich%2FDownload+Bereich+EN%2F8_Technische+Dokumentation%2FTD5_Networking+of+multiple+RCT+Power+inverters+via+LAN_WLAN_Web20V2EN.pdf) default TCP port 8899. Public mirror of attributed [manufacturer Serial Communication Protocol PDF](https://downloads.vodnici.net/uploads/wpforo/attachments/536/6707-RCT-Power-Serial-Communication-Protocol.pdf) pages 2–6 gives standard read, big endian, CRC16, padding, escapes and bootloader maintenance signal; only interface facts used, no vendor docs distributed. [rctclient protocol facts and SOC example](https://rctclient.readthedocs.io/en/v0.0.6/protocol_overview.html) independent factual cross-check.
+- Wire format: start +, fixed READ opcode 1, length 4, 4-byte fixed measurement ID, CRC CCITT on command through payload with odd length pad for CRC only. Escape + and - in data; standard response opcode 5, fixed length 8, matching ID and finite IEEE float32. Approved request CRC bytes do not contain ambiguous control tokens. Incoming escaped CRC validated strictly; raw-special variants not claimed supported. No arbitrary ID entry, no control identifier, no writes.
+- Measurement OID factual mapping (W/Wh/fraction) independently coded: grid 91617C58, 62FBE7DC, 44D4C533; PV B5317B78, AA9AA253, FC724A9E, 68EEFD3D, optional E96F1844 and A59C8428; battery 400F015B, 959930BF, 5570401B, A9033880, optional 8B4BE168. Energy Wh→kWh; grid feed-in counter uses negative raw per pinned evcc, battery positive discharge per manufacturer; SOC fraction×100, optional capacity weighting per pinned meter.
+- No actual device or provider contacted. Exact source snippets and example frames are factual only, original vendor PDF and LGPL source not included in this repo.
+
+Exact pinned source file SHA-256 (retrieved read-only):
+
+templates/definition/meter/rct-power.yaml: f18bfb373aaa3e096c9e709d8d07629f7d44870ec0a53d4adaa966b718b0cbb3  -
+templates/definition/curtailer/rct-power.yaml: 65e33736cf28914e19ecf26d95803ec70e73aac7c60162afc322370b48a94089  -
+meter/rct.go: ebe47099a1db5adb8f24fa1ce32b86eb7f795f54ccb8778d0f410e83ab00a4e3  -
+curtailer/rct.go: 3aed7c9066d4929c1b868f3f6bcb8f20df494e6cbdc568f4001b1876fcf09cf7  -
+evcc-io/rct v0.3.0 factual table: a4342e781c41d91df61c2514a54009a3949c59bfd006cf817d98f5f00bd2fde9  -

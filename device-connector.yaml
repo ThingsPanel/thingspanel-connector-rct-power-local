@@ -1,0 +1,25 @@
+apiVersion: device-connector/v1alpha1
+kind: DeviceConnectorManifest
+metadata:
+  name: rct-power-local
+  displayName: RCT Power 本地采集（只读）
+  connectorKey: rct-power-local
+  version: "1.0.0"
+spec:
+  image: registry.example.com/thingspanel/rct-power-local:1.0.0
+  httpPort: 9001
+  healthCheckPath: /health
+  mqttTopicPrefix: "plugin/rct-power-local/"
+  deviceTypeSupport: direct
+  httpCallbacksEnabled: true
+  additionalInfo:
+    integration_kind: service_access
+  envVars:
+    LOG_LEVEL: info
+    SERVICE_SYNC_INTERVAL: "60s"
+    RCT_ALLOWED_CIDRS: "192.0.2.42/32"
+  resources:
+    cpuRequest: "100m"
+    memoryRequest: "64Mi"
+    cpuLimit: "500m"
+    memoryLimit: "256Mi"
