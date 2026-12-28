@@ -4,7 +4,9 @@
 
 ## 连接配置
 
-候选安装清单 device-connector.yaml / plugin-catalog-entry.example.json，真实镜像及签名由运营方批准，不能用占位 image_id 正式安装。运行服务标识 rct-power-local、内部 HTTP callback 9001、health /health、MQTT ACL 和 SDK runtime identity 由 ThingsPanel 提供。
+正式签名目录按需安装；运营方须明确填写 `RCT_ALLOWED_CIDRS`，仅允许获授权的设备/API 目标 CIDR，无默认值，禁止 IPv4/IPv6 `/0`、管理及云元数据网段。正式镜像以非 root（UID:GID 65534:65534）运行，绑定状态每 10 秒同步，与设备采集周期独立。
+
+通过官方签名目录安装；device-connector.yaml / plugin-catalog-entry.example.json 为配置示例，不使用占位 image_id 部署。运行服务标识 rct-power-local、内部 HTTP callback 9001、health /health、MQTT ACL 和 SDK runtime identity 由 ThingsPanel 提供。
 
 按 [grid](examples/grid.json)、[pv](examples/pv.json)、[battery](examples/battery.json) 示例选择固定 profile，填写 rct_config JSON：
 - host 是单个获授权逆变器域名/IP（无 URL、路径、密码）；port 默认 8899、physical_id 为运营方稳定资产号。只发现已配置设备，不扫描、无自动访问其他主机。
@@ -34,4 +36,4 @@ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /tmp/rct-local-amd64 .
 CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -o /tmp/rct-local-arm64 .
 ```
 
-协议编解码测试包含厂家及公开协议文档的只读黄金向量；本地真实 TCP fixture 仅 loopback，拒绝未知 OID 或非 READ，使用模拟数值；实际 SDK HTTP 与 mock 托管对账，每设备 token、故障恢复、解绑；可用本地 mosquitto 时真实 MQTT 线协议。所有测试不得访问真实逆变器。真实 ThingsPanel 官方 v1.4.10、物理机、ACL 及固件差异仍需正式验收。见 [docs/sources.md](docs/sources.md)、[docs/acceptance.md](docs/acceptance.md)、[LICENSE_SCOPE.md](LICENSE_SCOPE.md)。
+开发测试仅使用本地模拟，不访问真实逆变器。现场核对实际设备 API、固件、ACL 和字段语义。见 [接口来源](docs/sources.md)、[技术验证记录](docs/acceptance.md)、[许可范围](LICENSE_SCOPE.md)。
