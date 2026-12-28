@@ -35,3 +35,6 @@ CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -o /tmp/rct-local-arm64 .
 ```
 
 协议编解码测试包含厂家及公开协议文档的只读黄金向量；本地真实 TCP fixture 仅 loopback，拒绝未知 OID 或非 READ，使用模拟数值；实际 SDK HTTP 与 mock 托管对账，每设备 token、故障恢复、解绑；可用本地 mosquitto 时真实 MQTT 线协议。所有测试不得访问真实逆变器。真实 ThingsPanel 官方 v1.4.10、物理机、ACL 及固件差异仍需正式验收。见 [docs/sources.md](docs/sources.md)、[docs/acceptance.md](docs/acceptance.md)、[LICENSE_SCOPE.md](LICENSE_SCOPE.md)。
+
+## 1.0.1 stock compatibility test-only candidate
+Approved 1.0.0 source 10846da37cb75047e7c6168bc0d8457e51561255; no functional Go source changes. Image runs UID:GID 65534:65534 for stock v1.4.10 archive metadata. Required operator-approved RCT_ALLOWED_CIDRS has no fixed/default value; exact target network only, /0 rejected. Test branch only, no published marketplace listing, old image tag or production signing changed.

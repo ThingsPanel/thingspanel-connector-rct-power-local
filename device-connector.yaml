@@ -4,9 +4,9 @@ metadata:
   name: rct-power-local
   displayName: RCT Power 本地采集（只读）
   connectorKey: rct-power-local
-  version: "1.0.0"
+  version: "1.0.1"
 spec:
-  image: registry.example.com/thingspanel/rct-power-local:1.0.0
+  image: registry.example.com/thingspanel/rct-power-local:1.0.1
   httpPort: 9001
   healthCheckPath: /health
   mqttTopicPrefix: "plugin/rct-power-local/"
@@ -17,7 +17,7 @@ spec:
   envVars:
     LOG_LEVEL: info
     SERVICE_SYNC_INTERVAL: "60s"
-    RCT_ALLOWED_CIDRS: "192.0.2.42/32"
+    RCT_ALLOWED_CIDRS: ""
   resources:
     cpuRequest: "100m"
     memoryRequest: "64Mi"

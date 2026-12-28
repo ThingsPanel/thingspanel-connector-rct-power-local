@@ -1,14 +1,45 @@
 {
-  "id":"rct-power-local",
-  "version":"1.0.0",
-  "kind":"service",
-  "description":"RCT Power local fixed register read-only monitoring",
-  "image_id":"sha256:0000000000000000000000000000000000000000000000000000000000000000",
-  "image_platform":"linux/amd64",
-  "entrypoint":"/app",
-  "args":[],
-  "env":["CONNECTOR_SERVICE_IDENTIFIER=rct-power-local","CONNECTOR_INSTANCE_ID=rct-power-local-1","THINGSPANEL_BACKEND_URL=http://backend:9999","TP_MQTT_BROKER=tcp://mosquitto:1883","RCT_ALLOWED_CIDRS=192.0.2.42/32"],
-  "health":{"port":9001,"path":"/health"},
-  "platform":{"binding":"none","service_identifier":"rct-power-local","http_port":9001,"service_plugin":{"name":"rct-power-local","service_type":2,"description":"RCT Power local read-only","config":{"sub_topic_prefix":"plugin/rct-power-local/","http_address":"{alias}:{http_port}"}}},
-  "identity":{"token_env":"TP_PLUGIN_RUNTIME_TOKEN"}
+  "id": "rct-power-local",
+  "version": "1.0.1",
+  "kind": "service",
+  "description": "RCT Power local fixed register read-only monitoring",
+  "image_id": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "image_platform": "linux/amd64",
+  "entrypoint": "/app",
+  "args": [],
+  "env": [
+    "CONNECTOR_SERVICE_IDENTIFIER=rct-power-local",
+    "CONNECTOR_INSTANCE_ID=rct-power-local-1",
+    "THINGSPANEL_BACKEND_URL=http://backend:9999",
+    "TP_MQTT_BROKER=tcp://mosquitto:1883"
+  ],
+  "health": {
+    "port": 9001,
+    "path": "/health"
+  },
+  "platform": {
+    "binding": "none",
+    "service_identifier": "rct-power-local",
+    "http_port": 9001,
+    "service_plugin": {
+      "name": "rct-power-local",
+      "service_type": 2,
+      "description": "RCT Power local read-only",
+      "config": {
+        "sub_topic_prefix": "plugin/rct-power-local/",
+        "http_address": "{alias}:{http_port}"
+      }
+    }
+  },
+  "identity": {
+    "token_env": "TP_PLUGIN_RUNTIME_TOKEN"
+  },
+  "env_user": {
+    "RCT_ALLOWED_CIDRS": {
+      "required": true,
+      "secret": false,
+      "description": "Operator-approved exact device/API destination CIDRs, comma separated; /0 forbidden. No management or cloud metadata networks. Required explicit value.",
+      "pattern": "[0-9A-Fa-f:.]+/(?:[1-9]|[1-9][0-9]|1[01][0-9]|12[0-8])(?: *, *[0-9A-Fa-f:.]+/(?:[1-9]|[1-9][0-9]|1[01][0-9]|12[0-8]))*"
+    }
+  }
 }
